@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elementary AI Literacy: Prompt Fundamentals & Robot Repair Shop Activity">
+    <title>Robot Whisperer Academy | Prompt Fundamentals</title>
+    
+    <style>
+        :root {
+            --bg-primary: #f0f9ff;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0c4a6e;
+            --text-secondary: #0369a1;
+            --text-muted: #64748b;
+            --accent-color: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-light: #e0f2fe;
+            --accent-border: #bae6fd;
+            --fun-purple: #8b5cf6;
+            --fun-pink: #ec4899;
+            --fun-green: #10b981;
+            --fun-orange: #f59e0b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(14, 165, 233, 0.12);
+            --shadow-lg: 0 10px 25px rgba(14, 165, 233, 0.18);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f0f9ff;
+            --text-secondary: #7dd3fc;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --accent-light: rgba(56, 189, 248, 0.15);
+            --accent-border: #0369a1;
+            --border-color: #334155;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Comic Sans MS", sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--accent-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .brand-badge {
+            background-color: var(--fun-purple);
+            color: #ffffff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .btn-toggle {
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .btn-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Header */
+        .hero {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+            border-bottom: 2px solid var(--accent-border);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--fun-purple);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Navigation Tabs */
+        .tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 2px solid var(--accent-border);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        /* Pillar Cards */
+        .pillar-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pillar-card.p-who { border-top: 6px solid var(--fun-purple); }
+        .pillar-card.p-what { border-top: 6px solid var(--accent-color); }
+        .pillar-card.p-where { border-top: 6px solid var(--fun-green); }
+        .pillar-card.p-rules { border-top: 6px solid var(--fun-pink); }
+
+        .pillar-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Interactive Studio Form */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px var(--accent-light);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        /* Preset Buttons */
+        .preset-container {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .btn-preset {
+            background-color: var(--accent-light);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-border);
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-preset:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        /* Output Box */
+        .prompt-preview {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--accent-border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: var(--text-primary);
+            min-height: 180px;
+            margin-bottom: 1rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Workshop Section */
+        .activity-banner {
+            background: linear-gradient(135deg, var(--accent-light) 0%, rgba(245, 158, 11, 0.15) 100%);
+            border: 2px solid var(--accent-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .activity-title h2 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            font-weight: 800;
+        }
+
+        .timer-box {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-border);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1.25rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timer-display {
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: monospace;
+            color: var(--accent-color);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 0.4rem;
+            margin-top: 0.3rem;
+        }
+
+        .timer-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .role-1 { background-color: rgba(139, 92, 246, 0.2); color: #7c3aed; }
+        .role-2 { background-color: rgba(2, 132, 199, 0.2); color: #0284c7; }
+        .role-3 { background-color: rgba(16, 185, 129, 0.2); color: #059669; }
+        .role-4 { background-color: rgba(236, 72, 153, 0.2); color: #db2777; }
+
+        /* Compare Box */
+        .compare-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .compare-item {
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+        }
+
+        .compare-bad {
+            background-color: rgba(245, 158, 11, 0.15);
+            border: 2px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .compare-good {
+            background-color: rgba(16, 185, 129, 0.15);
+            border: 2px solid rgba(16, 185, 129, 0.4);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+            padding: 0.85rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background-color: var(--bg-surface);
+            border-top: 2px solid var(--border-color);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .compare-box { grid-template-columns: 1fr; }
+            .activity-banner { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                🤖 Robot Whisperer Academy
+                <span class="brand-badge">Kids Edition</span>
+            </a>
+            <button class="btn-toggle" id="themeToggleBtn" aria-label="Toggle dark mode">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Header -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-tag">Lesson 1: Talking to AI Robots</div>
+            <h1>The Secret Robot Recipe! 🍕🤖</h1>
+            <p>Learn how to give smart instructions to AI robots so they make awesome art, tell exciting stories, and answer your questions!</p>
+            
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="tab-concepts">1. The 4 Magic Ingredients</button>
+                <button class="tab-btn" data-tab="tab-builder">2. Robot Command Studio</button>
+                <button class="tab-btn" data-tab="tab-activity">3. Broken Robot Repair Shop!</button>
+                <button class="tab-btn" data-tab="tab-meta">4. Teacher's Magic Prompt</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- TAB 1: CORE CONCEPTS -->
+        <section id="tab-concepts" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">How to Talk to a Robot (The "Recipe" Framework)</h2>
+                </div>
+                <p style="margin-bottom: 1.25rem; font-size: 1.05rem;">
+                    Robots are super smart, but they are also silly! If you give them a weak command, they get confused. Use the <strong>4 Magic Ingredients</strong> to give perfect commands:
+                </p>
+                
+                <div class="grid-4">
+                    <div class="pillar-card p-who">
+                        <h3 style="color: var(--fun-purple);"><span>🎭</span> 1. WHO (Role)</h3>
+                        <p>Tell the robot who it should pretend to be!</p>
+                        <p style="margin-top:0.5rem; font-size:0.85rem; color:var(--text-muted);"><em>"Pretend you are a Master Pizza Chef Bot."</em></p>
+                    </div>
+
+                    <div class="pillar-card p-what">
+                        <h3 style="color: var(--accent-color);"><span>🎯</span> 2. WHAT (Task)</h3>
+                        <p>Give the robot an exact job or mission to complete.</p>
+                        <p style="margin-top:0.5rem; font-size:0.85rem; color:var(--text-muted);"><em>"Write a silly recipe for a giant gummy bear pizza."</em></p>
+                    </div>
+
+                    <div class="pillar-card p-where">
+                        <h3 style="color: var(--fun-green);"><span>📍</span> 3. WHERE (Context)</h3>
+                        <p>Describe the story or who the answer is for!</p>
+                        <p style="margin-top:0.5rem; font-size:0.85rem; color:var(--text-muted);"><em>"For 3rd graders at a birthday party."</em></p>
+                    </div>
+
+                    <div class="pillar-card p-rules">
+                        <h3 style="color: var(--fun-pink);"><span>🛑</span> 4. RULES (Limits)</h3>
+                        <p>Set funny rules, word limits, or forbidden words!</p>
+                        <p style="margin-top:0.5rem; font-size:0.85rem; color:var(--text-muted);"><em>"Keep under 100 words and use 3 emojis!"</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weak vs Strong Comparison -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Confused Robot vs. Super Robot 🤖</h2>
+                </div>
+
+                <div class="compare-box">
+                    <div class="compare-item compare-bad">
+                        <strong>❌ Weak Command (Confused Robot)</strong>
+                        <p style="margin-top:0.5rem;">"Write a story about a dragon."</p>
+                        <hr style="margin: 0.75rem 0; border:0; border-top:1px dashed rgba(0,0,0,0.2);">
+                        <p style="font-size:0.85rem;"><strong>What happens:</strong> The robot writes a boring, long story that might be too hard or silly!</p>
+                    </div>
+
+                    <div class="compare-item compare-good">
+                        <strong>✅ Magic Recipe Command (Super Robot)</strong>
+                        <p style="margin-top:0.5rem;">"<strong>[WHO]</strong> Act as a friendly bedtime story writer.<br>
+                        <strong>[WHAT]</strong> Write an adventure about a dragon who loves baking cupcakes.<br>
+                        <strong>[WHERE]</strong> For a 7-year-old child.<br>
+                        <strong>[RULES]</strong> Use short sentences and end with a happy bedtime rhyme!"</p>
+                        <hr style="margin: 0.75rem 0; border:0; border-top:1px dashed rgba(0,0,0,0.2);">
+                        <p style="font-size:0.85rem; color:var(--fun-green);"><strong>What happens:</strong> You get the exact story you wanted!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: INTERACTIVE PROMPT STUDIO -->
+        <section id="tab-builder" class="tab-content">
+            <div class="grid-2">
+                <!-- Input Builder Controls -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Robot Command Builder 🛠️</h2>
+                    </div>
+
+                    <p style="margin-bottom: 0.75rem; font-size: 0.9rem; font-weight: 700;">Quick Presets:</p>
+                    <div class="preset-container">
+                        <button class="btn-preset" onclick="loadPreset('pizza')">🍕 Pizza Bot</button>
+                        <button class="btn-preset" onclick="loadPreset('space')">🚀 Space Explorer</button>
+                        <button class="btn-preset" onclick="loadPreset('dino')">🦖 Dino Scientist</button>
+                    </div>
+
+                    <form id="promptStudioForm">
+                        <div class="form-group">
+                            <label for="inputRole">1. WHO (Pretend Person / Role)</label>
+                            <input type="text" id="inputRole" class="form-control" value="Pretend you are a funny Robot Space Captain.">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputTask">2. WHAT (Robot Mission)</label>
+                            <input type="text" id="inputTask" class="form-control" value="Explain why planet Mars is red.">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputContext">3. WHERE (Background / Audience)</label>
+                            <textarea id="inputContext" class="form-control">Target audience: 3rd grade students sitting in science class.</textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputConstraints">4. RULES (Special Instructions)</label>
+                            <textarea id="inputConstraints" class="form-control">- Keep it under 4 sentences.
+- Include 3 space emojis! 🚀✨
+- Tone: Exciting and encouraging!</textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Live Generated Output -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Robot Preview Display 📺</h2>
+                    </div>
+                    <div id="promptOutput" class="prompt-preview">Your robot secret code will appear here...</div>
+                    
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button class="btn-primary" id="copyPromptBtn">
+                            <span>📋</span> Copy Robot Code!
+                        </button>
+                        <button class="btn-secondary" id="resetStudioBtn">Clear All</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: TEAM ACTIVITY WORKSHOP -->
+        <section id="tab-activity" class="tab-content">
+            <!-- Activity Banner -->
+            <div class="activity-banner">
+                <div class="activity-title">
+                    <h2>🔧 Team Activity: "The Broken Robot Repair Shop"</h2>
+                    <p>15-Minute Challenge for Squads of 4 Students</p>
+                </div>
+                <div class="timer-box">
+                    <div class="timer-display" id="timerDisplay">15:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn" id="startTimerBtn">Start</button>
+                        <button class="timer-btn" id="pauseTimerBtn">Pause</button>
+                        <button class="timer-btn" id="resetTimerBtn">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Roles Breakdown -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Step 1: Pick Your Squad Roles! 👥</h2>
+                </div>
+                <div class="grid-4">
+                    <div>
+                        <span class="role-badge role-1">Role 1: Character Captain</span>
+                        <p style="font-size:0.85rem;">Picks the <strong>WHO</strong> persona (e.g., Superhero, Pirate, Scientist Bot).</p>
+                    </div>
+                    <div>
+                        <span class="role-badge role-2">Role 2: Mission Master</span>
+                        <p style="font-size:0.85rem;">Decides the exact <strong>WHAT</strong> job the robot must perform.</p>
+                    </div>
+                    <div>
+                        <span class="role-badge role-3">Role 3: World Explorer</span>
+                        <p style="font-size:0.85rem;">Explains <strong>WHERE</strong> and who the story is being created for.</p>
+                    </div>
+                    <div>
+                        <span class="role-badge role-4">Role 4: Rule Ranger</span>
+                        <p style="font-size:0.85rem;">Sets the <strong>RULES</strong>, emoji limits, and word counts!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge Prompts to Fix -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Step 2: Fix a Broken Robot Command! 🛠️</h2>
+                </div>
+                <p style="margin-bottom: 1rem;">Choose ONE broken prompt below and rebuild it in the <strong>Robot Command Studio</strong>!</p>
+
+                <div class="grid-2">
+                    <div class="pillar-card" style="border-top: 6px solid var(--fun-orange);">
+                        <h3 style="color: var(--fun-orange);">⚠️ Broken Command A: The Confused Chef</h3>
+                        <p style="font-size:0.95rem; margin:0.5rem 0;"><em>"Make a recipe for lunch."</em></p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);"><strong>Problem:</strong> No chef character, no specific meal, no audience, no recipe rules!</p>
+                    </div>
+
+                    <div class="pillar-card" style="border-top: 6px solid var(--fun-pink);">
+                        <h3 style="color: var(--fun-pink);">⚠️ Broken Command B: The Bored Homework Bot</h3>
+                        <p style="font-size:0.95rem; margin:0.5rem 0;"><em>"Help me with math."</em></p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);"><strong>Problem:</strong> Which math grade? What kind of problem? How should it help you?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Squad Checklist -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Step 3: Robot Inspector Checklist ⭐</h2>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.6rem; font-weight: 700;">
+                    <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                        <input type="checkbox"> ⭐ WHO (10 pts): Did you pick a fun, specific robot persona?
+                    </label>
+                    <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                        <input type="checkbox"> ⭐ WHAT (10 pts): Is the mission clear and easy to understand?
+                    </label>
+                    <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                        <input type="checkbox"> ⭐ WHERE (10 pts): Did you name the grade level or audience?
+                    </label>
+                    <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                        <input type="checkbox"> ⭐ RULES (10 pts): Are word counts and emoji rules set?
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: TEACHER META-PROMPT -->
+        <section id="tab-meta" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Teacher's Magic Prompt Generator 🍎</h2>
+                </div>
+                <p style="margin-bottom: 1rem;">Teachers! Copy this meta-prompt into ChatGPT, Claude, or Gemini to automatically generate complete 15-minute elementary AI literacy mini-lessons on any topic:</p>
+
+                <div id="metaPromptText" class="prompt-preview">Act as an Elementary Instructional Designer and AI Literacy Expert.
+
+TASK:
+Create a fun 15-minute interactive lesson for elementary school students (Grades K-5) on the topic: [INSERT TOPIC HERE].
+
+LESSON REQUIREMENTS:
+1. Kid-Friendly Big Idea (1 simple sentence)
+2. The 4 Magic Ingredients Breakdown (Role, Task, Context, Constraints translated for kids)
+3. "Confused Robot vs. Super Robot" Example
+4. A 10-Minute Group Activity with 4 student roles
+5. A 3-Question Quick Quiz with answer explanations
+
+CONSTRAINTS:
+- Use fun emojis, upbeat tone, and simple vocabulary.
+- Keep total length under 600 words.</div>
+
+                <button class="btn-primary" id="copyMetaBtn">
+                    <span>📋</span> Copy Teacher's Magic Prompt
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification Element -->
+    <div id="toast" class="toast">Copied to clipboard! 🚀</div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="year"></span> Dr. Joel D. — CityU | Elementary AI Literacy & Leadership Series</p>
+    </footer>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Dynamic Footer Year
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. Tab Navigation System
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetTab = btn.getAttribute('data-tab');
+
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    btn.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+
+            // 3. Dark Mode Switcher
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+            const htmlElement = document.documentElement;
+
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+
+            function setTheme(theme) {
+                htmlElement.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+
+                if (theme === 'dark') {
+                    themeIcon.textContent = '☀️';
+                    themeText.textContent = 'Light Mode';
+                } else {
+                    themeIcon.textContent = '🌙';
+                    themeText.textContent = 'Dark Mode';
+                }
+            }
+
+            // 4. Real-Time Interactive Prompt Studio
+            const inputRole = document.getElementById('inputRole');
+            const inputTask = document.getElementById('inputTask');
+            const inputContext = document.getElementById('inputContext');
+            const inputConstraints = document.getElementById('inputConstraints');
+            const promptOutput = document.getElementById('promptOutput');
+
+            function updateGeneratedPrompt() {
+                const role = inputRole.value.trim();
+                const task = inputTask.value.trim();
+                const context = inputContext.value.trim();
+                const constraints = inputConstraints.value.trim();
+
+                let fullPrompt = "";
+                if (role) fullPrompt += `[1. WHO / ROLE]\n${role}\n\n`;
+                if (task) fullPrompt += `[2. WHAT / MISSION]\n${task}\n\n`;
+                if (context) fullPrompt += `[3. WHERE / CONTEXT]\n${context}\n\n`;
+                if (constraints) fullPrompt += `[4. RULES / CONSTRAINTS]\n${constraints}`;
+
+                promptOutput.textContent = fullPrompt || "Fill out the fields on the left to see your robot code!";
+            }
+
+            [inputRole, inputTask, inputContext, inputConstraints].forEach(el => {
+                el.addEventListener('input', updateGeneratedPrompt);
+            });
+
+            updateGeneratedPrompt();
+
+            document.getElementById('resetStudioBtn').addEventListener('click', () => {
+                document.getElementById('promptStudioForm').reset();
+                updateGeneratedPrompt();
+                showToast("Form cleared! 🧹");
+            });
+
+            // 5. Presets
+            window.loadPreset = function(type) {
+                if (type === 'pizza') {
+                    inputRole.value = "Pretend you are a Master Pizza Chef Robot 🍕";
+                    inputTask.value = "Create a recipe for a rainbow candy pizza.";
+                    inputContext.value = "For a 3rd grade birthday party celebration.";
+                    inputConstraints.value = "- Keep under 5 sentences.\n- Include 4 food emojis!\n- Tone: Exciting!";
+                } else if (type === 'space') {
+                    inputRole.value = "Pretend you are an Astronaut Robot Commander 🚀";
+                    inputTask.value = "Explain how rockets fly into outer space.";
+                    inputContext.value = "For elementary students visiting a science museum.";
+                    inputConstraints.value = "- Use simple words.\n- Maximum 3 sentences.\n- End with a cool space fun fact!";
+                } else if (type === 'dino') {
+                    inputRole.value = "Pretend you are a T-Rex Paleontologist 🦖";
+                    inputTask.value = "Tell a story about finding a giant dinosaur egg.";
+                    inputContext.value = "For storytime in elementary school.";
+                    inputConstraints.value = "- Use 3 roar sounds!\n- Keep it under 100 words.\n- Happy ending!";
+                }
+                updateGeneratedPrompt();
+                showToast("Preset Loaded! 🎯");
+            };
+
+            // 6. Copy Buttons
+            function copyToClipboard(text, message = "Copied to clipboard!") {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(message);
+                }).catch(err => console.error('Failed to copy: ', err));
+            }
+
+            document.getElementById('copyPromptBtn').addEventListener('click', () => {
+                copyToClipboard(promptOutput.textContent, "Robot Code Copied! 🤖✨");
+            });
+
+            document.getElementById('copyMetaBtn').addEventListener('click', () => {
+                const metaText = document.getElementById('metaPromptText').textContent;
+                copyToClipboard(metaText, "Teacher Prompt Copied! 🍎");
+            });
+
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            }
+
+            // 7. Interactive Timer
+            let timerInterval = null;
+            let totalSeconds = 15 * 60;
+
+            const timerDisplay = document.getElementById('timerDisplay');
+            const startBtn = document.getElementById('startTimerBtn');
+            const pauseBtn = document.getElementById('pauseTimerBtn');
+            const resetBtn = document.getElementById('resetTimerBtn');
+
+            function formatTime(sec) {
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+
+            function updateTimerDisplay() {
+                timerDisplay.textContent = formatTime(totalSeconds);
+            }
+
+            startBtn.addEventListener('click', () => {
+                if (timerInterval) return;
+                timerInterval = setInterval(() => {
+                    if (totalSeconds > 0) {
+                        totalSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        showToast("⏰ Time's Up! Present your Robot Code!");
+                    }
+                }, 1000);
+            });
+
+            pauseBtn.addEventListener('click', () => {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            });
+
+            resetBtn.addEventListener('click', () => {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                totalSeconds = 15 * 60;
+                updateTimerDisplay();
+            });
+        });
+    </script>
+</body>
+</html>
